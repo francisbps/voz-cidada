@@ -142,6 +142,13 @@
   .sc-rodape .sc-lks a, .sc-rodape .sc-sites a { display: inline-block; padding: 11px 0; }
   .sc-rodape .sc-sites span { display: none; }
 }
-@media (max-width: 374px) { .sc-logo .sc-beta { display: none; } }
+/* Ecrãs muito estreitos: logótipo e botão do menu mais compactos, para caberem lado a lado. */
+@media (max-width: 374px) {
+  .sc-logo { gap: 8px; }
+  .sc-logo svg, .sc-logo .sc-simbolo { width: 32px; height: 32px; }
+  .sc-logo .sc-nome { font-size: 17px; }
+  .sc-logo .sc-beta { display: none; }
+  .sc-menu-btn { gap: 6px; padding: 0 10px; }
+}
 @media print { .sc-faixa, .sc-barra, .sc-rodape-cols, .sc-rodape-fim::before { display: none !important; } .sc-rodape { background: none; border: 0; } }
 @media (prefers-reduced-motion: no-preference) { .sc-nav a, .sc-nav button, .sc-util > a, .sc-chip { transition: background .12s, color .12s, border-color .12s; } }
