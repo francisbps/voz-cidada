@@ -10,9 +10,8 @@
 <title>Voz Cidadã PT</title>
 <meta name="theme-color" content="#16202c">
 <script>try{var t=localStorage.getItem("vc-tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(_){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="letras/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="letras/public-sans.css">
 <link rel="stylesheet" href="sc.css">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <script>
@@ -851,7 +850,7 @@ Português europeu, linguagem simples, trata o cidadão por você, nunca por tu.
         <li>O que escreve nos formulários e no assistente (por exemplo o nome, o número do Cartão de Cidadão, a morada e o email usados nas minutas) fica guardado apenas neste navegador, no seu dispositivo, e não nos é enviado. Para o apagar, limpe os dados deste site no navegador.</li>
         <li>Os PDF são criados no seu dispositivo. A Voz Cidadã PT não recolhe nem guarda assinaturas.</li>
         <li>O Fale connosco é a única parte que nos envia dados: o texto da mensagem, o tipo, a área do site em que estava, um identificador aleatório criado no seu navegador e, se o indicar, o seu email. Só a equipa da Voz Cidadã PT os pode ler, e o email serve apenas para responder.</li>
-        <li>Serviços externos: a página está alojada no GitHub Pages; as listas de consultas, petições e iniciativas e as mensagens do Fale connosco estão numa base de dados Supabase; o tipo de letra vem do Google Fonts; a biblioteca que cria os PDF é carregada do cdnjs (Cloudflare) quando descarrega um documento. Como em qualquer site, estes serviços recebem o endereço IP do seu dispositivo.</li>
+        <li>Serviços externos: a página está alojada no GitHub Pages; as listas de consultas, petições e iniciativas e as mensagens do Fale connosco estão numa base de dados Supabase. Como em qualquer site, estes serviços recebem o endereço IP do seu dispositivo. O tipo de letra e a biblioteca que cria os PDF fazem parte do próprio site e não vêm de terceiros.</li>
         <li>Os botões de partilha por WhatsApp e por email abrem essas aplicações com a mensagem já escrita. Nada é enviado antes de o confirmar.</li>
       </ul>
       <p>Para pedir que apaguemos uma mensagem enviada, ou para qualquer dúvida sobre os seus dados, use o <a href="#contacto">Fale connosco</a>.</p>
@@ -1310,8 +1309,8 @@ ${ou(val(d,"nome"),"[Nome]")}`,
   let libs = null;
   const carregar = src => new Promise((ok,ko)=>{ const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   function jspdf(){
-    if (!libs) libs = carregar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
-      .then(()=>carregar("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"))
+    if (!libs) libs = carregar("vendor/jspdf.umd.min.js")
+      .then(()=>carregar("vendor/jspdf.plugin.autotable.min.js"))
       .then(()=>window.jspdf.jsPDF).catch(err=>{ libs = null; throw err; });
     return libs;
   }
