@@ -6,7 +6,7 @@
 <meta name="description" content="Voz Cidadã: os seus direitos de participação num só sítio. Petições, propostas de lei, referendos, consultas públicas e manifestações, passo a passo.">
 <meta property="og:title" content="Voz Cidadã PT">
 <meta property="og:description" content="Propor uma lei, pedir um referendo, participar numa consulta pública ou manifestar-se. Passo a passo, com modelos prontos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 8 104 106'%3E%3Cpath fill='%231d4fb3' fill-rule='evenodd' d='M20 10H100A10 10 0 0 1 110 20V82A10 10 0 0 1 100 92H50L28 112V92H20A10 10 0 0 1 10 82V20A10 10 0 0 1 20 10Z M60 22L89 51L60 80L31 51Z M60 43A8 8 0 1 0 60.01 43Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 8 104 106'%3E%3Cpath fill='%23c2562b' fill-rule='evenodd' d='M20 10H100A10 10 0 0 1 110 20V82A10 10 0 0 1 100 92H50L28 112V92H20A10 10 0 0 1 10 82V20A10 10 0 0 1 20 10Z M60 22L89 51L60 80L31 51Z M60 43A8 8 0 1 0 60.01 43Z'/%3E%3C/svg%3E">
 <title>Voz Cidadã PT</title>
 <meta name="theme-color" content="#16202c">
 <script src="sc-tema.js"></script>
@@ -62,19 +62,20 @@ window.VC_CONFIG = { supabaseUrl: "https://mlsrswxtvyzoqqkozhka.supabase.co", su
 <style>
 /* Base comum da Ponte Cívica PT (sc.css): faixa, barra e rodapé. Aqui fica só o que é da Voz Cidadã PT.
    Conteúdo alinhado com a barra (1200 px); textos e caixas até 860 px; grelhas de cartões a toda a largura. */
+/* A cor da Voz Cidadã PT é o tijolo desde 6/12/2026; as variáveis mantêm o nome antigo (--azul). */
 :root{
   --paper:#f5f6f7; --surface:#ffffff; --ink:#16202b; --muted:#586474; --line:#dde1e6; --contorno:#8792a0; --chip:#eef0f3;
-  --azul:#1d4fb3; --azul-forte:#163f91; --azul-soft:#e3ebfa; --ok:#1e7a4c; --warn:#a55d07;
+  --azul:#ad4820; --azul-forte:#8f3a18; --azul-soft:#fbe9e1; --ok:#1e7a4c; --warn:#a55d07;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --display:var(--body); --mono:var(--body);
-  --sc-cor:var(--azul); --sc-cor-forte:var(--azul-forte); --sc-cor-suave:var(--azul-soft); --sc-sobre-cor:var(--surface); --sc-marca:#8fb0f5;
+  --sc-cor:var(--azul); --sc-cor-forte:var(--azul-forte); --sc-cor-suave:var(--azul-soft); --sc-sobre-cor:var(--surface); --sc-marca:#f0a07e;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#10151c; --surface:#18202b; --ink:#e8ecf2; --muted:#a0abba; --line:#2b3645; --contorno:#6f7b8b; --chip:#232d3a;
-  --azul:#7ea2f0; --azul-forte:#a3bdf5; --azul-soft:#1c2a49; --ok:#5fc796; --warn:#e7a54a; color-scheme:dark}}
+  --azul:#f0a07e; --azul-forte:#f5bda3; --azul-soft:#44251a; --ok:#5fc796; --warn:#e7a54a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#10151c; --surface:#18202b; --ink:#e8ecf2; --muted:#a0abba; --line:#2b3645; --contorno:#6f7b8b; --chip:#232d3a;
-  --azul:#7ea2f0; --azul-forte:#a3bdf5; --azul-soft:#1c2a49; --ok:#5fc796; --warn:#e7a54a; color-scheme:dark}
+  --azul:#f0a07e; --azul-forte:#f5bda3; --azul-soft:#44251a; --ok:#5fc796; --warn:#e7a54a; color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;
@@ -330,7 +331,7 @@ div>.eyebrow+h2,div>.eyebrow+h3{margin-top:4px}
   </nav>
 </div></div>
 <header class="sc-barra"><div class="sc-in">
-  <a class="sc-logo" href="./" id="logoInicio" aria-label="Voz Cidadã PT, início"><svg class="logo" viewBox="8 8 104 106" aria-hidden="true"><path fill-rule="evenodd" d="M20 10H100A10 10 0 0 1 110 20V82A10 10 0 0 1 100 92H50L28 112V92H20A10 10 0 0 1 10 82V20A10 10 0 0 1 20 10Z M60 22L89 51L60 80L31 51Z M60 43A8 8 0 1 0 60.01 43Z"/></svg><span class="sc-nome">Voz Cidadã PT</span><span class="sc-beta">beta</span></a>
+  <a class="sc-logo" href="./" id="logoInicio" aria-label="Voz Cidadã PT, início"><svg class="logo" viewBox="8 8 104 106" aria-hidden="true"><path fill-rule="evenodd" d="M20 10H100A10 10 0 0 1 110 20V82A10 10 0 0 1 100 92H50L28 112V92H20A10 10 0 0 1 10 82V20A10 10 0 0 1 20 10Z M60 22L89 51L60 80L31 51Z M60 43A8 8 0 1 0 60.01 43Z"/></svg><span class="sc-nome">Voz Cidadã PT</span></a>
   <button class="sc-menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="sc-abrir">Menu</span><span class="sc-fechar">Fechar</span></button>
   <div class="sc-menu" id="menu">
     <div class="sc-nav" id="nav" role="tablist" aria-label="Áreas do site">
